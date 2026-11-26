@@ -14,13 +14,15 @@ cmake_policy(SET CMP0167 NEW) # Boost
 
 project (flo)
   find_package(Boost 1.85.0 COMPONENTS program_options unit_test_framework log_setup log url REQUIRED)
-  find_package(yaml-cpp REQUIRED)
   add_definitions(-DBOOST_ALL_DYN_LINK) 
   enable_testing()
 
 set(CMAKE_BUILD_TYPE Release)
 set(CMAKE_CXX_STANDARD 23)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
+
+# we might supoort YAML, but it isn/t linking properly on the pi4.
+#set(USE_YAML ON)
 
 include(FetchContent)
 

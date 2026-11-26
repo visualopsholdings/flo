@@ -27,7 +27,8 @@ BOOST_AUTO_TEST_CASE( simple )
 {
   cout << "=== simple ===" << endl;
   
-  auto transform = Utils::loadYML("apply-t.yml");
+//  auto transform = Utils::loadYML("apply-t.yml");
+  auto transform = Utils::loadJSON("apply-t.json");
   
   Functions f(transform);
   Processor p(f);
@@ -50,9 +51,11 @@ BOOST_AUTO_TEST_CASE( cur )
 {
   cout << "=== cur ===" << endl;
   
-  auto transform = Utils::loadYML("cur-t.yml");
+//  auto transform = Utils::loadYML("cur-t.yml");
+  auto transform = Utils::loadJSON("cur-t.json");
   
-  auto obj = Utils::loadYML("hello.yml");
+//  auto obj = Utils::loadYML("hello.yml");
+  auto obj = Utils::loadJSON("hello.json");
 
   Functions f(transform);
   Processor p(f);
