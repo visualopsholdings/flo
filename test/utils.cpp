@@ -13,12 +13,15 @@
 
 #include "dict.hpp"
 
+#ifdef USE_YAML
 #include <rfl/yaml.hpp>
+#endif
 #include <rfl/json.hpp>
 
 using namespace std;
 using namespace vops;
 
+#ifdef USE_YAML
 DictG Utils::loadYML(const string &fn) {
 
   std::filesystem::path path = "../flo-src/test";
@@ -35,6 +38,7 @@ DictG Utils::loadYML(const string &fn) {
   return *g;
 
 }
+#endif
 
 DictG Utils::loadJSON(const string &fn) {
 
