@@ -14,7 +14,6 @@ cmake_policy(SET CMP0167 NEW) # Boost
 
 project (flo)
   find_package(Boost 1.85.0 COMPONENTS program_options unit_test_framework log_setup log url REQUIRED)
-  find_package(yaml-cpp REQUIRED)
   add_definitions(-DBOOST_ALL_DYN_LINK) 
   enable_testing()
 
