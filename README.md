@@ -73,11 +73,9 @@ Build this project:
 ```
 git clone https://github.com/visualops/flo.git
 cd flo
-mkdir build
-cd build
-cmake ..
-make
-make test
+cmake -S . -B build
+cmake --build build
+ctest -- test-dir build
 ```
 
 ## Usage
@@ -314,6 +312,15 @@ transform:
     - - pubKey
       - pubKey: {}
   - dict: {}
+```
+
+## Windows
+
+You need VCPKG.
+
+```
+git clone https://github.com/microsoft/vcpkg C:\vcpkg
+C:\vcpkg\bootstrap-vcpkg.bat
 ```
 
 ## License
