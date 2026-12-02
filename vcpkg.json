@@ -1,7 +1,8 @@
 {
   "builtin-baseline": "5c8b3700af43c3ea5f3f8ddc864ad5dd5b9f372e",
   "dependencies": [
-    "boost"
+    "boost",  
+    "reflectcpp"
   ],
   "overrides": [
     {
