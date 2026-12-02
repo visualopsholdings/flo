@@ -14,6 +14,7 @@
 #include "processor.hpp"
 #include "functions.hpp"
 #include "dict.hpp"
+#include "testutils.hpp"
 
 #include <fstream>
 #include <rfl/json.hpp>
@@ -29,12 +30,8 @@ using namespace vops;
 
 optional<DictO > loadJSON(const string &fn) {
 
-  std::filesystem::path path = "../test";
-  if (!std::filesystem::exists(path)) {
-    path = "../flo-src/test";
-  }
-
-  auto g = rfl::json::load<DictG>(path.string() + "/" + fn);
+  auto path = TestUtils::testFiles("flo-src") / fn;
+  auto g = rfl::json::load<DictG>(path.string());
   if (!g) {
     cout << g.error().what() << endl;
     return nullopt;

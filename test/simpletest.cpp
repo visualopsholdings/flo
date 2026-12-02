@@ -15,6 +15,7 @@
 #include "functions.hpp"
 #include "dict.hpp"
 #include "utils.hpp"
+#include "testutils.hpp"
 
 #include <fstream>
 #include <rfl/json.hpp>

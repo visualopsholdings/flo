@@ -12,6 +12,7 @@
 #include "../test/utils.hpp"
 
 #include "dict.hpp"
+#include "testutils.hpp"
 
 #ifdef USE_YAML
 #include <rfl/yaml.hpp>
@@ -24,12 +25,8 @@ using namespace vops;
 #ifdef USE_YAML
 DictG Utils::loadYML(const string &fn) {
 
-  std::filesystem::path path = "../flo-src/test";
-  if (!std::filesystem::exists(path)) {
-    path = "../test";
-  }
-
-  auto g = rfl::yaml::load<DictG>(path.string() + "/" + fn);
+  auto path = TestUtils::testFiles("flo-src") / fn;
+  auto g = rfl::yaml::load<DictG>(path.string());
   if (!g) {
     cout << g.error().what() << endl;
     return nullopt;
@@ -42,12 +39,8 @@ DictG Utils::loadYML(const string &fn) {
 
 DictG Utils::loadJSON(const string &fn) {
 
-  std::filesystem::path path = "../flo-src/test";
-  if (!std::filesystem::exists(path)) {
-    path = "../test";
-  }
-
-  auto g = rfl::json::load<DictG>(path.string() + "/" + fn);
+  auto path = TestUtils::testFiles("flo-src") / fn;
+  auto g = rfl::json::load<DictG>(path.string());
   if (!g) {
     cout << g.error().what() << endl;
     return nullopt;

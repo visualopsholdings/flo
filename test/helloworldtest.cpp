@@ -14,6 +14,7 @@
 #include "processor.hpp"
 #include "functions.hpp"
 #include "dict.hpp"
+#include "testutils.hpp"
 
 #include <fstream>
 
@@ -26,10 +27,7 @@ using namespace vops;
 
 void runTransform(const string &input, const string &message) {
 
-  std::filesystem::path path = "../flo-src/test";
-  if (!std::filesystem::exists(path)) {
-    path = "../test";
-  }
+  auto path = TestUtils::testFiles("flo-src");
 
   ifstream fs(path.string() + "/" + input);
   BOOST_CHECK(fs);
