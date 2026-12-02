@@ -34,6 +34,12 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 # we might supoort YAML, but it isn/t linking properly on the pi4.
 #set(USE_YAML ON)
 
+if (WIN32)
+  set(REFLECT_LIB reflectcpp::reflectcpp)
+else ()
+  set(REFLECT_LIB reflectcpp)
+endif ()
+
 include(FetchContent)
 
 FetchContent_Declare(
@@ -97,7 +103,7 @@ add_library(FloLib STATIC
     src/functions/parseDate.cpp
     src/functions/debug.cpp
   )
-  target_link_libraries(FloLib reflectcpp ${BOOSTLIBS})
+  target_link_libraries(FloLib ${REFLECT_LIB} ${BOOSTLIBS})
 
 set(LIBS FloLib DictLib DatesLib)
 
