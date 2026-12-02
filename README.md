@@ -323,6 +323,12 @@ git clone https://github.com/microsoft/vcpkg C:\vcpkg
 C:\vcpkg\bootstrap-vcpkg.bat
 ```
 
+You will also need to do this in Powershell:
+
+```
+[System.Environment]::SetEnvironmentVariable("VCPKG_ROOT", "C:\vcpkg", "User")
+```
+
 ## License
 
 Flo is licensed under [version 3 of the GNU General Public License] contained in LICENSE.
@@ -398,7 +404,11 @@ wrap it.
 
 - implement "convertDate".
 
-### 2-Noc-2026
+### 2-Nov-2026
 
 - implement "parseDate".
+
+### 2-Dec-2026
+
+- Windows build support.
 
