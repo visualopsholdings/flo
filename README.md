@@ -75,7 +75,7 @@ git clone https://github.com/visualops/flo.git
 cd flo
 cmake -S . -B build
 cmake --build build
-ctest -- test-dir build
+ctest --test-dir build
 ```
 
 ## Usage
