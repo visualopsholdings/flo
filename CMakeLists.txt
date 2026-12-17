@@ -110,6 +110,8 @@ add_library(FloLib STATIC
 
 set(LIBS FloLib DictLib DatesLib)
 
+if(NOT IOS)
+
 add_executable(flo src/flo.cpp)
   target_link_libraries(flo ${LIBS} ${Boost_UNIT_TEST_FRAMEWORK_LIBRARY} ${BOOSTLIBS})
 
@@ -172,4 +174,6 @@ add_executable(DateTest test/datetest.cpp test/utils.cpp)
   target_link_libraries(DateTest ${LIBS} ${Boost_UNIT_TEST_FRAMEWORK_LIBRARY} ${BOOSTLIBS})
 
 add_test(DateTest DateTest)
+
+endif()
 
