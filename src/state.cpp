@@ -26,6 +26,7 @@ State::State(const State &state) {
   _coll = state._coll;
   _args = state._args;
   _curState = state._curState;
+  _elements = state._elements;
 }
 
 void State::set(const DictG &g) {

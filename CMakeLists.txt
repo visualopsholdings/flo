@@ -112,6 +112,8 @@ add_library(FloLib STATIC
     src/functions/parseDate.cpp
     src/functions/debug.cpp
     src/functions/nextState.cpp
+    src/functions/zero.cpp
+    src/functions/elements.cpp
   )
   target_link_libraries(FloLib ${REFLECT_LIB} ${BOOSTLIBS})
 

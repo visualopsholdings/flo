@@ -43,6 +43,9 @@ class Debug: public Func<Debug> {
 class NextState: public Func<NextState> {
 };
 
+class Elements: public Func<Elements> {
+};
+
 } // flo
 } // vops
 

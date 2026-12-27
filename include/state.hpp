@@ -45,13 +45,16 @@ public:
   
   void setCurState(int state) { _curState = state; }
   int curState() { return _curState; }
-  
+  void setElements(const DictV &elements) { _elements = elements; }
+  optional<DictV> getElements() { return _elements; }
+ 
 private:
   
   optional<DictG> _elem;
   optional<DictV> _coll;
   optional<DictO> _args;
   int _curState;
+  optional<DictV> _elements;
   
 };
 

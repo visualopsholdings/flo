@@ -37,6 +37,9 @@ class Multiply: public Func<Multiply> {
 class Divide: public Func<Divide> {
 };
 
+class Zero: public Func<Zero> {
+};
+
 double evalDouble(Transform &transform, State *state, const DictG &e);
   // evaulate an arg as a double.
   
