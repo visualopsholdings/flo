@@ -43,11 +43,15 @@ public:
   optional<DictG> getArg(const string &name) const;
   void setArgs(const DictO &args);
   
+  void setCurState(int state) { _curState = state; }
+  int curState() { return _curState; }
+  
 private:
   
   optional<DictG> _elem;
   optional<DictV> _coll;
   optional<DictO> _args;
+  int _curState;
   
 };
 

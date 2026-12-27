@@ -40,6 +40,9 @@ class Quote: public Func<Quote> {
 class Debug: public Func<Debug> {
 };
 
+class NextState: public Func<NextState> {
+};
+
 } // flo
 } // vops
 

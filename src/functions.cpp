@@ -80,6 +80,7 @@ void Functions::loadFunctions() {
   _functions["convertDate"] = bind(&ConvertDate::create);
   _functions["parseDate"] = bind(&ParseDate::create);
   _functions["debug"] = bind(&Debug::create);
+  _functions["nextState"] = bind(&NextState::create);
 
 }
 

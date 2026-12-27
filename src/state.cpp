@@ -18,13 +18,14 @@
 using namespace vops::flo;
 using namespace vops;
 
-State::State() {
+State::State(): _curState(0) {
 }
 
 State::State(const State &state) {
   _elem = state._elem;
   _coll = state._coll;
   _args = state._args;
+  _curState = state._curState;
 }
 
 void State::set(const DictG &g) {
