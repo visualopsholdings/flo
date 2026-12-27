@@ -70,8 +70,7 @@ FetchContent_MakeAvailable(dates)
 
 include_directories(${dates_SOURCE_DIR}/include)
 
-set(BOOSTLIBS ${Boost_PROGRAM_OPTIONS_LIBRARY} ${Boost_LOG_SETUP_LIBRARY} 
-  ${Boost_LOG_LIBRARY} ${Boost_URL_LIBRARY})
+set(BOOSTLIBS ${Boost_LOG_SETUP_LIBRARY} ${Boost_LOG_LIBRARY} ${Boost_URL_LIBRARY})
 
 include_directories(include)
 include_directories(/usr/local/include)
@@ -120,7 +119,7 @@ set(LIBS FloLib DictLib DatesLib)
 if(NOT IOS)
 
 add_executable(flo src/flo.cpp)
-  target_link_libraries(flo ${LIBS} ${Boost_UNIT_TEST_FRAMEWORK_LIBRARY} ${BOOSTLIBS})
+  target_link_libraries(flo ${LIBS} ${Boost_UNIT_TEST_FRAMEWORK_LIBRARY} ${BOOSTLIBS} ${Boost_PROGRAM_OPTIONS_LIBRARY})
 
 add_executable(SimpleTest test/simpletest.cpp test/utils.cpp)
   target_link_libraries(SimpleTest ${LIBS} ${Boost_UNIT_TEST_FRAMEWORK_LIBRARY} ${BOOSTLIBS})
