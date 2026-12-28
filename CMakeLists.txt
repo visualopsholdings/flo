@@ -115,7 +115,7 @@ add_library(FloLib STATIC
     src/functions/zero.cpp
     src/functions/elements.cpp
   )
-  target_link_libraries(FloLib ${REFLECT_LIB} ${BOOSTLIBS})
+  target_link_libraries(FloLib DatesLib DictLib ${REFLECT_LIB} ${BOOSTLIBS})
 
 set(LIBS FloLib DictLib DatesLib)
 
