@@ -31,6 +31,12 @@ class StringCat: public Func<StringCat> {
 class GetVar: public Func<GetVar> {
 };
 
+class Value: public Func<Value> {
+};
+
+class Nil: public Func<Nil> {
+};
+
 } // flo
 } // vops
 

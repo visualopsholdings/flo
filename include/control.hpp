@@ -46,6 +46,15 @@ class NextState: public Func<NextState> {
 class Elements: public Func<Elements> {
 };
 
+class And: public Func<And> {
+};
+
+class Or: public Func<Or> {
+};
+
+class Complete: public Func<Complete> {
+};
+
 } // flo
 } // vops
 

@@ -114,6 +114,11 @@ add_library(FloLib STATIC
     src/functions/nextState.cpp
     src/functions/zero.cpp
     src/functions/elements.cpp
+    src/functions/and.cpp
+    src/functions/or.cpp
+    src/functions/complete.cpp
+    src/functions/nil.cpp
+    src/functions/value.cpp
   )
   target_link_libraries(FloLib DatesLib DictLib ${REFLECT_LIB} ${BOOSTLIBS})
 

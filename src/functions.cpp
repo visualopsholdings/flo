@@ -83,6 +83,11 @@ void Functions::loadFunctions() {
   _functions["nextState"] = bind(&NextState::create);
   _functions["zero"] = bind(&Zero::create);
   _functions["elements"] = bind(&Elements::create);
+  _functions["and"] = bind(&And::create);
+  _functions["or"] = bind(&Or::create);
+  _functions["complete"] = bind(&Complete::create);
+  _functions["nil"] = bind(&Nil::create);
+  _functions["value"] = bind(&Value::create);
 
 }
 
