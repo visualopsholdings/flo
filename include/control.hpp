@@ -55,6 +55,18 @@ class Or: public Func<Or> {
 class Complete: public Func<Complete> {
 };
 
+class Past: public Func<Past> {
+};
+
+class Present: public Func<Present> {
+};
+
+class Last: public Func<Last> {
+};
+
+class Future: public Func<Future> {
+};
+
 } // flo
 } // vops
 

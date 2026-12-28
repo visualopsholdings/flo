@@ -37,6 +37,9 @@ class Value: public Func<Value> {
 class Nil: public Func<Nil> {
 };
 
+class False: public Func<False> {
+};
+
 } // flo
 } // vops
 

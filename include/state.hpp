@@ -49,6 +49,8 @@ public:
   DictO *getDoc() { return _doc; }
   void setCurState(int state) { _curState = state; }
   int curState() { return _curState; }
+  void setTestState(int state) { _testState = state; }
+  int testState() { return _testState; }
 
 private:
   
@@ -60,6 +62,7 @@ private:
   // should refactor.
   DictO *_doc;
   int _curState;
+  int _testState;
   
 };
 

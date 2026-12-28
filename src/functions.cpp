@@ -88,6 +88,11 @@ void Functions::loadFunctions() {
   _functions["complete"] = bind(&Complete::create);
   _functions["nil"] = bind(&Nil::create);
   _functions["value"] = bind(&Value::create);
+  _functions["false"] = bind(&False::create);
+  _functions["past"] = bind(&Past::create);
+  _functions["present"] = bind(&Present::create);
+  _functions["last"] = bind(&Last::create);
+  _functions["future"] = bind(&Future::create);
 
 }
 
