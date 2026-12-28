@@ -25,8 +25,9 @@ State::State(const State &state) {
   _elem = state._elem;
   _coll = state._coll;
   _args = state._args;
+  // for action engine.
+  _doc = state._doc;
   _curState = state._curState;
-  _elements = state._elements;
 }
 
 void State::set(const DictG &g) {

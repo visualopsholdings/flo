@@ -29,10 +29,13 @@ class Processor
 public:
   Processor(Functions &functions): _functions(functions) {}
   
-  optional<DictG> transform(const DictG &code, std::optional<DictG> input=std::nullopt, 
+  optional<DictG> transform(
+    const DictG &code, 
+    std::optional<DictG> input=std::nullopt, 
     std::optional<DictO> args=std::nullopt, 
     std::optional<DictG *> newelem=std::nullopt, 
-    std::optional<State> state=std::nullopt);
+    State *state=0
+    );
   optional<DictG> transform(const DictG &code, const std::string &scenario);
 
   static optional<DictG> getFirstScenarioInput(const DictG &code);

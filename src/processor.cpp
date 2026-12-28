@@ -22,11 +22,12 @@
 using namespace vops::flo;
 using namespace vops;
 
-optional<DictG> Processor::transform(const DictG &code, 
+optional<DictG> Processor::transform(
+    const DictG &code, 
     std::optional<DictG> input, 
     std::optional<DictO> args, 
-    std::optional<DictG *> newelem, 
-    std::optional<State> state) {
+    std::optional<DictG *> newelem,
+    State *state) {
 
   auto transform = Dict::getGeneric(Dict::getObject(code), "transform");
   if (!transform) {
@@ -60,16 +61,17 @@ optional<DictG> Processor::transform(const DictG &code,
   }
   
   Transform t(_functions);
-  State s = state ? *state : State();
+  State newstate; // just in case we need on the stack.
+  State *s = state ? state : &newstate;
   if (input) {
-    s.set(*input);
+    s->set(*input);
   }
   if (args) {
-    s.setArgs(*args);
+    s->setArgs(*args);
   }
-  auto result = t.exec(*tr, &s);
+  auto result = t.exec(*tr, s);
   if (result && newelem) {
-    *(*newelem) = s.getElem();
+    *(*newelem) = s->getElem();
   }
   return result;
   
