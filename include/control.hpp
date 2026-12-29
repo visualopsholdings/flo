@@ -70,6 +70,9 @@ class Future: public Func<Future> {
 class Not: public Func<Not> {
 };
 
+class Single: public Func<Single> {
+};
+
 } // flo
 } // vops
 

@@ -94,6 +94,7 @@ void Functions::loadFunctions() {
   _functions["last"] = bind(&Last::create);
   _functions["future"] = bind(&Future::create);
   _functions["not"] = bind(&Not::create);
+  _functions["single"] = bind(&Single::create);
 
 }
 
