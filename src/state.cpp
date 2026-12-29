@@ -18,7 +18,7 @@
 using namespace vops::flo;
 using namespace vops;
 
-State::State(): _curState(0) {
+State::State(): _curState(0), _testState(0), _doc(0), _context(0) {
 }
 
 State::State(const State &state) {
@@ -28,6 +28,8 @@ State::State(const State &state) {
   // for action engine.
   _doc = state._doc;
   _curState = state._curState;
+  _testState = state._testState;
+  _context = state._context;
 }
 
 void State::set(const DictG &g) {

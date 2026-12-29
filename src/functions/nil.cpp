@@ -23,6 +23,6 @@ optional<DictG> Func<Nil>::exec(Transform &transform, State *state, const DictG 
 
   BOOST_LOG_TRIVIAL(trace) << "nil";
 
-  return 0;
+  return nullopt;
   
 }

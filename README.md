@@ -412,3 +412,10 @@ wrap it.
 
 - Windows build support.
 
+### 29-Dec-2026
+
+- General functions
+-- "zero", "and", "or", "nil", "false", "not"
+- action-engine (proprietary) specific functions
+-- "nextState", "elements", "complete", "future", "last", "past", "present", "value"
+

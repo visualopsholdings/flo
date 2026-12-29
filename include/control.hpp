@@ -67,6 +67,9 @@ class Last: public Func<Last> {
 class Future: public Func<Future> {
 };
 
+class Not: public Func<Not> {
+};
+
 } // flo
 } // vops
 

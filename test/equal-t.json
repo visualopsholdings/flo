@@ -1,0 +1,73 @@
+{
+  "library": [],
+  "transform": {
+    "list": [
+      {
+        "equal": [
+          { "string": "x" },
+          { "string": "x" }
+        ]
+      },
+      {
+        "equal": [
+          { "nil": {} },
+          { "nil": {} }
+        ]
+      },
+      {
+        "equal": [
+          { "false": {} },
+          { "false": {} }
+        ]
+      },
+      {
+        "equal": [
+          { "zero": {} },
+          { "zero": {} }
+        ]
+      },
+      {
+        "equal": [
+          { "false": {} },
+          { "nil": {} }
+        ]
+      },
+      {
+        "equal": [
+          { "nil": {} },
+          { "zero": {} }
+        ]
+      },
+      {
+        "not": {
+          "equal": [
+            { "false": {} },
+            { "zero": {} }
+          ]
+        }
+      },
+      {
+        "not": {
+          "equal": [
+            { "string": "x" },
+            { "string": "y" }
+          ]
+        }
+      },
+      {
+        "not": {
+          "equal": [
+            { "number": 1 },
+            { "string": "y" }
+          ]
+        }
+      }
+    ]
+  },
+  "scenarios": [
+    {
+      "name": "Simple",
+      "input": {}
+    }
+  ]
+}

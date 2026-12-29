@@ -51,6 +51,8 @@ public:
   int curState() { return _curState; }
   void setTestState(int state) { _testState = state; }
   int testState() { return _testState; }
+  void setContext(DictO *context) { _context = context; }
+  DictO *getContext() { return _context; }
 
 private:
   
@@ -63,6 +65,7 @@ private:
   DictO *_doc;
   int _curState;
   int _testState;
+  DictO *_context;
   
 };
 

@@ -124,6 +124,7 @@ add_library(FloLib STATIC
     src/functions/present.cpp
     src/functions/last.cpp
     src/functions/future.cpp
+    src/functions/not.cpp
   )
   target_link_libraries(FloLib DatesLib DictLib ${REFLECT_LIB} ${BOOSTLIBS})
 
@@ -193,6 +194,11 @@ add_executable(DateTest test/datetest.cpp test/utils.cpp)
   target_link_libraries(DateTest ${LIBS} ${Boost_UNIT_TEST_FRAMEWORK_LIBRARY} ${BOOSTLIBS})
 
 add_test(DateTest DateTest)
+
+add_executable(EqualTest test/equaltest.cpp test/utils.cpp)
+  target_link_libraries(EqualTest ${LIBS} ${Boost_UNIT_TEST_FRAMEWORK_LIBRARY} ${BOOSTLIBS})
+
+add_test(EqualTest EqualTest)
 
 endif()
 

@@ -40,7 +40,7 @@ optional<DictG> Func<Filter>::exec(Transform &transform, State *state, const Dic
   
   vector<DictG> filtered;
   copy_if(data.begin(), data.end(), back_inserter(filtered), [&transform, state, p](auto e) {
-    State localState;
+    State localState(*state);
     localState.set(e);
     auto result = transform.exec(*p, &localState);
     if (result) {

@@ -13,6 +13,7 @@
 #include "transform.hpp"
 #include "state.hpp"
 #include "dict.hpp"
+#include "log.hpp"
 
 #include <boost/log/trivial.hpp>
 
@@ -22,10 +23,18 @@ using namespace vops::flo;
 template<>
 optional<DictG> Func<Value>::exec(Transform &transform, State *state, const DictG &closure) {
   
-  BOOST_LOG_TRIVIAL(trace) << "value " << state->hasElem();
+  L_TRACE("value " << state->hasElem());
 
   if (state->hasElem()) {
-    return Dict::getGenericG(state->getElem(), "var");
+    auto s = Dict::getStringG(state->getElem(), "var");
+    if (s) {
+      L_TRACE(Dict::toString(*s));
+      auto c = state->getContext();
+      if (c) {
+        L_TRACE(Dict::toString(*c));
+        return Dict::getGeneric(*c, *s);
+      }
+    }
   }
        
   return nullopt;

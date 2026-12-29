@@ -29,22 +29,22 @@ optional<DictG> Func<GetMember>::exec(Transform &transform, State *state, const 
     BOOST_LOG_TRIVIAL(error) << "closure not object";
     return nullopt;
   }
-	if (!state->hasElem()) {
+  if (!state->hasElem()) {
     BOOST_LOG_TRIVIAL(error) << "state has no elem";
     return nullopt;
-	}
-	
+  }
+  
   auto name = Dict::getString(*obj, "name");
   if (!name) {
     BOOST_LOG_TRIVIAL(error) << "missing name";
     return nullopt;
   }
-	auto elem = state->getElem();
-	auto elemobj = Dict::getObject(elem);
-	if (!elemobj) {
+  auto elem = state->getElem();
+  auto elemobj = Dict::getObject(elem);
+  if (!elemobj) {
     BOOST_LOG_TRIVIAL(error) << "element is not object";
     return nullopt;
-	}
-	return (*elemobj)[*name];
+  }
+  return Dict::getGeneric(*elemobj, *name);
     
 }

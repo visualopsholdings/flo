@@ -93,6 +93,7 @@ void Functions::loadFunctions() {
   _functions["present"] = bind(&Present::create);
   _functions["last"] = bind(&Last::create);
   _functions["future"] = bind(&Future::create);
+  _functions["not"] = bind(&Not::create);
 
 }
 
