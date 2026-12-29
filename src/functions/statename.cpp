@@ -30,18 +30,20 @@ optional<DictG> Func<StateName>::exec(Transform &transform, State *state, const 
     L_ERROR("no document");
     return nullopt;
   }
-  auto states = Dict::getVector(*doc, "states");
-  if (!states) {
-    L_ERROR("missing states in doc.");
-    return nullopt;
-  }
+  
+  auto states = Dict(*doc).object("states");
   auto i = state->curState();
-  if (i > states->size()-1) {
+  if (i > states.vector().size()) {
     L_ERROR("not enough states in doc");
     L_DEBUG("curState: " << i);
     return nullopt;
   }
-  auto name = Dict::getStringG((*states)[i], "name");
-  return name ? *name : "unknown";
+  auto name = states.vector(i).object("name");
+  auto err = name.error();
+  if (err) {
+    L_ERROR(*err);
+    return nullopt;
+  }
+  return name.string();
   
 }
