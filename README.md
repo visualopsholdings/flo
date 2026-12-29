@@ -415,7 +415,7 @@ wrap it.
 ### 29-Dec-2026
 
 - General functions
--- "zero", "and", "or", "nil", "false", "not", "single"
+-- "zero", "and", "or", "nil", "false", "not", "single", "data"
 - action-engine (proprietary) specific functions
--- "nextState", "elements", "complete", "future", "last", "past", "present", "value"
+-- "nextState", "elements", "complete", "future", "last", "past", "present", "value", "statename"
 

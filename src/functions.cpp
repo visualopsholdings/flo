@@ -95,6 +95,8 @@ void Functions::loadFunctions() {
   _functions["future"] = bind(&Future::create);
   _functions["not"] = bind(&Not::create);
   _functions["single"] = bind(&Single::create);
+  _functions["data"] = bind(&Data::create);
+  _functions["statename"] = bind(&StateName::create);
 
 }
 

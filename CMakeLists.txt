@@ -126,6 +126,8 @@ add_library(FloLib STATIC
     src/functions/future.cpp
     src/functions/not.cpp
     src/functions/single.cpp
+    src/functions/data.cpp
+    src/functions/statename.cpp
   )
   target_link_libraries(FloLib DatesLib DictLib ${REFLECT_LIB} ${BOOSTLIBS})
 

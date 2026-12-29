@@ -28,6 +28,9 @@ class Cur: public Func<Cur> {
 class String: public Func<String> {
 };
 
+class Data: public Func<Data> {
+};
+
 class Arg: public Func<Arg> {
 };
 

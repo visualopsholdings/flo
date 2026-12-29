@@ -73,6 +73,9 @@ class Not: public Func<Not> {
 class Single: public Func<Single> {
 };
 
+class StateName: public Func<StateName> {
+};
+
 } // flo
 } // vops
 
