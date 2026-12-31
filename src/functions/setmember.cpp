@@ -39,20 +39,21 @@ optional<DictG> Func<SetMember>::exec(Transform &transform, State *state, const 
     L_ERROR("missing value");
     return nullopt;
   }
+  
   auto value = transform.exec(*v, state);
-  if (!value) {
-    L_ERROR("not sure how to erase an element in Object");
-    return nullopt;
-  }
 //  L_TRACE(Dict::toString(*value));
   
 	if (!state->hasElem()) {
 	  auto context = state->getContext();
 	  if (context) {
+	    if (!value) {
+	      *context = Dict::removeKey(*context, *name);
+	      return nullopt;
+	    }
       (*context)[*name] = *value;
       return *context;
     }
-    L_ERROR("state has no elem or context for setmember");
+    L_ERROR("state has no elem or context for setmember with context");
     return nullopt;
 	}
 
@@ -65,6 +66,11 @@ optional<DictG> Func<SetMember>::exec(Transform &transform, State *state, const 
   
   // set the actual member into the object.
   // AND return the object :-)
+  if (!value) {
+	  *elemobj = Dict::removeKey(*elemobj, *name);
+    return nullopt;
+  }
+  
   (*elemobj)[*name] = *value;
   state->setElem(*elemobj);
   return *elemobj;

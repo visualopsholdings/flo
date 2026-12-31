@@ -99,6 +99,7 @@ void Functions::loadFunctions() {
   _functions["statename"] = bind(&StateName::create);
   _functions["empty"] = bind(&Empty::create);
   _functions["now"] = bind(&Now::create);
+  _functions["firstState"] = bind(&FirstState::create);
 
 }
 

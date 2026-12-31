@@ -421,6 +421,6 @@ wrap it.
 
 ### 31-Dec-2026
 
-- "empty", "now"
-- git getmember and setmember to use possible context.
+- "empty", "now", "firstState"
+- get getmember and setmember to use possible context and setmember handles deletes.
 
