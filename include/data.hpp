@@ -40,6 +40,9 @@ class Nil: public Func<Nil> {
 class False: public Func<False> {
 };
 
+class Now: public Func<Now> {
+};
+
 } // flo
 } // vops
 

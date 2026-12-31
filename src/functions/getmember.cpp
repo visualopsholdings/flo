@@ -21,7 +21,7 @@ using namespace vops;
 template<>
 optional<DictG> Func<GetMember>::exec(Transform &transform, State *state, const DictG &closure) {
 
-//  BOOST_LOG_TRIVIAL(trace) << "getmember " << Dict::toString(closure);
+//  L_TRACE("getmember " << Dict::toString(closure));
 
   auto obj = Dict::getObject(closure);
   if (!obj) {
@@ -35,14 +35,21 @@ optional<DictG> Func<GetMember>::exec(Transform &transform, State *state, const 
     return nullopt;
   }
 
+  auto var = Dict::getString(*obj, "var");
+
   if (!state->hasElem()) {
 	  auto context = state->getContext();
 	  if (context) {
-      auto g = Dict::getGeneric(*context, *name);
-      if (!g) {
+	    if (var) {
+//	      L_TRACE("from context, has var " << Dict::toString(*context) << " " << *var);
+        auto o = Dict::getObject(*context, *var);
+        if (o) {
+          return Dict::getGeneric(*o, *name);
+        }
         return nullopt;
-      }
-	    return *g;
+	    }
+	    // no var, just straight from the context.
+      return Dict::getGeneric(*context, *name);
 	  }
     L_ERROR("state has no elem or context for getmember");
     return nullopt;
@@ -54,6 +61,14 @@ optional<DictG> Func<GetMember>::exec(Transform &transform, State *state, const 
     L_ERROR("element is not object");
     return nullopt;
   }
+  if (var) {
+    auto o = Dict::getObject(*elemobj, *var);
+    if (!o) {
+      return nullopt;
+    }
+      return Dict::getGeneric(*o, *name);
+  }
+  // no var, just straight from the obj.
   return Dict::getGeneric(*elemobj, *name);
     
 }

@@ -47,7 +47,7 @@ optional<DictG> Transform::exec(const DictG &closure, State *state) {
     
     if (_functions.hasNative(name)) {
     
-//      L_TRACE("native: " << name);
+      L_TRACE("native: " << name);
       
       // get function representing name.
       auto f = _functions.getNative(name);

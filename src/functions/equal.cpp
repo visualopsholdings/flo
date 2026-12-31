@@ -60,27 +60,27 @@ optional<DictG> Func<Equal>::exec(Transform &transform, State *state, const Dict
     auto rvalue = transform.exec(*i, state);
     if (lvalue) {
       if (rvalue) {
-        L_TRACE("compare by string");
+//        L_TRACE("compare by string");
         // compare by their string values.
         if (Dict::toString(*lvalue) != Dict::toString(*rvalue)) {
           return false;
         }
       }
       else {
-        L_TRACE("no rvalue");
+//        L_TRACE("no rvalue");
         if (!compareNilTo(*lvalue)) {
           return false;
         }
       }
     }
     else if (rvalue) {
-      L_TRACE("no lvalue");
+//      L_TRACE("no lvalue");
       if (!compareNilTo(*rvalue)) {
         return false;
       }
     }
     else {
-      L_TRACE("both nil");
+//      L_TRACE("both nil");
     }
     
     // try next.
