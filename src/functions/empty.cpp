@@ -22,7 +22,7 @@ using namespace vops;
 template<>
 optional<DictG> Func<Empty>::exec(Transform &transform, State *state, const DictG &closure) {
 
-//  L_TRACE("empty");
+//  L_TRACE("empty " << Dict::toString(closure));
 
   auto obj = Dict::getObject(closure);
   if (!obj) {
@@ -34,13 +34,15 @@ optional<DictG> Func<Empty>::exec(Transform &transform, State *state, const Dict
     // o result is empty.
     return true;
   }
+//  L_TRACE("result: " << Dict::toString(*result));
   auto v = Dict::getVector(*result);
   if (v) {
     return v->size() == 0;
   }
   auto o = Dict::getObject(*result);
   if (o) {
-    return v->size() == 0;
+//    L_TRACE("obj: " << Dict::toString(*o) << " size " << o->size());
+    return o->size() == 0;
   }
   auto s = Dict::getString(*result);
   if (s) {

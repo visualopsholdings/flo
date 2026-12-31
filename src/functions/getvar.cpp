@@ -32,16 +32,21 @@ optional<DictG> Func<GetVar>::exec(Transform &transform, State *state, const Dic
 	if (!state->hasElem()) {
 	  auto context = state->getContext();
 	  if (context) {
+// 	    L_TRACE(Dict::toString(*context));
+// 	    L_TRACE(Dict::toString(*name));
       auto g = Dict::getGeneric(*context, *name);
       if (!g) {
+//	      L_TRACE("not found");
         return nullopt;
       }
+//	    L_TRACE("returning " << Dict::toString(*g));
 	    return *g;
 	  }
     L_ERROR("state has no elem or context for getvar");
     return nullopt;
 	}
 	
+//  L_TRACE("getting from elem");
 	auto elem = state->getElem();
 	auto elemobj = Dict::getObject(elem);
 	if (!elemobj) {

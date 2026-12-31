@@ -12,6 +12,7 @@
 #include "control.hpp"
 #include "transform.hpp"
 #include "dict.hpp"
+#include "log.hpp"
 
 #include <boost/log/trivial.hpp>
 
@@ -21,32 +22,30 @@ using namespace vops;
 template<>
 optional<DictG> Func<If>::exec(Transform &transform, State *state, const DictG &closure) {
   
-//  BOOST_LOG_TRIVIAL(trace) << "if " << Dict::toString(closure);
+//  L_TRACE("if " << Dict::toString(closure));
 
   auto obj = Dict::getObject(closure);
   if (!obj) {
-    BOOST_LOG_TRIVIAL(trace) << "closure not object";
+    L_ERROR("closure not object");
     return nullopt;
   }
   auto p = Dict::getGeneric(obj, "p");
   if (!p) {
-    BOOST_LOG_TRIVIAL(error) << "no p";
+    L_ERROR("no p");
     return nullopt;
   }
   auto result = transform.exec(*p, state);
   if (!result) {
     return nullopt;
   }
+//  L_TRACE("p: " << Dict::toString(*result));
   auto b = Dict::getBool(*result);
-  if (b && *b) {
-    auto then = Dict::getGeneric(obj, "then");
-    if (!then) {
-      BOOST_LOG_TRIVIAL(error) << "then not object";
-      return nullopt;
-    }
-    return transform.exec(*then, state);
+  auto c = Dict::getGeneric(obj, (b && *b) ? "then" : "else");
+  if (!c) {
+    return nullopt;
   }
   
-  return nullopt;
+  // execute the branch.
+  return transform.exec(*c, state);
   
 }
