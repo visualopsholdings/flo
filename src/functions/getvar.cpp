@@ -25,11 +25,20 @@ optional<DictG> Func<GetVar>::exec(Transform &transform, State *state, const Dic
 
   auto name = Dict::getString(closure);
   if (!name) {
-    L_ERROR("closure not string");
+//    L_ERROR("closure not string");
     return nullopt;
   }
+  
 	if (!state->hasElem()) {
-    L_TRACE("state has no elem for getvar");
+	  auto context = state->getContext();
+	  if (context) {
+      auto g = Dict::getGeneric(*context, *name);
+      if (!g) {
+        return nullopt;
+      }
+	    return *g;
+	  }
+    L_ERROR("state has no elem or context for getvar");
     return nullopt;
 	}
 	
@@ -39,6 +48,11 @@ optional<DictG> Func<GetVar>::exec(Transform &transform, State *state, const Dic
     L_ERROR("element is not object");
     return nullopt;
 	}
-	return (*elemobj)[*name];
+	auto g = Dict::getGeneric(*elemobj, *name);
+	if (!g) {
+    return nullopt;
+	}
+	
+	return *g;
     
 }

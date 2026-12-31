@@ -15,8 +15,8 @@
 #include "dict.hpp"
 #include "listfun.hpp"
 #include "state.hpp"
+#include "log.hpp"
 
-#include <boost/log/trivial.hpp>
 #include <rfl/json.hpp>
 
 using namespace vops::flo;
@@ -27,15 +27,15 @@ Transform::Transform(Functions &functions) : _functions(functions) {
 
 optional<DictG> Transform::exec(const DictG &closure, State *state) {
 
-//  BOOST_LOG_TRIVIAL(trace) << "exec " << Dict::toString(closure);
+//  L_TRACE("exec " << Dict::toString(closure));
 
   auto obj = vops::Dict::getObject(closure);
   if (obj) {
   
-    BOOST_LOG_TRIVIAL(trace) << "exec found obj";
+//    L_TRACE("exec found obj");
     
     if (obj->size() == 0) {
-      BOOST_LOG_TRIVIAL(trace) << "empty closure is terminal";
+      L_TRACE("empty closure is terminal");
       return nullopt; // treat like a terminal.
     }
     
@@ -43,10 +43,12 @@ optional<DictG> Transform::exec(const DictG &closure, State *state) {
     auto first = obj->begin();
     
     string name = get<0>(*first);
-    BOOST_LOG_TRIVIAL(trace) << name;
+//    L_TRACE(name);
     
     if (_functions.hasNative(name)) {
     
+//      L_TRACE("native: " << name);
+      
       // get function representing name.
       auto f = _functions.getNative(name);
       
@@ -55,6 +57,8 @@ optional<DictG> Transform::exec(const DictG &closure, State *state) {
       
     }
     else if (_functions.hasLibrary(name)) {
+
+      L_TRACE("lib: " << name);
 
       // get transform representing name.
       auto t = _functions.getLibrary(name);
@@ -89,7 +93,7 @@ optional<DictG> Transform::exec(const DictG &closure, State *state) {
 
 DictO Transform::evalAll(const DictO &obj, State *state) {
 
-  BOOST_LOG_TRIVIAL(trace) << "eval all args " << vops::Dict::toString(obj);
+//  L_TRACE("eval all args " << vops::Dict::toString(obj));
   
   DictO newobj;
   for (auto i: obj) {
@@ -102,13 +106,13 @@ DictO Transform::evalAll(const DictO &obj, State *state) {
     if (o) {
       auto r = exec(*o, state);
       if (!r) {
-        BOOST_LOG_TRIVIAL(error) << "cant eval obj arg";
+        L_ERROR("cant eval obj arg");
         continue;
       }
       newobj[get<0>(i)] = *r;
       continue;
     }
-    BOOST_LOG_TRIVIAL(error) << "not string or obj";
+    L_ERROR("not string or obj");
   }
   
   return newobj;
@@ -116,7 +120,7 @@ DictO Transform::evalAll(const DictO &obj, State *state) {
 
 DictG Transform::error(const string &msg) const {
 
-  BOOST_LOG_TRIVIAL(error) << msg;
+  L_ERROR(msg);
   DictO e;
   e["error"] = msg;
   return e;

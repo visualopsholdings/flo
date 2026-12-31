@@ -22,7 +22,7 @@ using namespace vops;
 template<>
 optional<DictG> Func<Not>::exec(Transform &transform, State *state, const DictG &closure) {
 
-  L_TRACE("not");
+//  L_TRACE("not");
 
   auto obj = Dict::getObject(closure);
   if (!obj) {

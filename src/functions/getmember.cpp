@@ -13,8 +13,7 @@
 #include "transform.hpp"
 #include "state.hpp"
 #include "dict.hpp"
-
-#include <boost/log/trivial.hpp>
+#include "log.hpp"
 
 using namespace vops::flo;
 using namespace vops;
@@ -26,23 +25,33 @@ optional<DictG> Func<GetMember>::exec(Transform &transform, State *state, const 
 
   auto obj = Dict::getObject(closure);
   if (!obj) {
-    BOOST_LOG_TRIVIAL(error) << "closure not object";
-    return nullopt;
-  }
-  if (!state->hasElem()) {
-    BOOST_LOG_TRIVIAL(error) << "state has no elem for getmember";
+    L_ERROR("closure not object");
     return nullopt;
   }
   
   auto name = Dict::getString(*obj, "name");
   if (!name) {
-    BOOST_LOG_TRIVIAL(error) << "missing name";
+    L_ERROR("missing name");
     return nullopt;
   }
+
+  if (!state->hasElem()) {
+	  auto context = state->getContext();
+	  if (context) {
+      auto g = Dict::getGeneric(*context, *name);
+      if (!g) {
+        return nullopt;
+      }
+	    return *g;
+	  }
+    L_ERROR("state has no elem or context for getmember");
+    return nullopt;
+  }
+  
   auto elem = state->getElem();
   auto elemobj = Dict::getObject(elem);
   if (!elemobj) {
-    BOOST_LOG_TRIVIAL(error) << "element is not object";
+    L_ERROR("element is not object");
     return nullopt;
   }
   return Dict::getGeneric(*elemobj, *name);

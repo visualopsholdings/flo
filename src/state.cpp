@@ -52,7 +52,7 @@ void State::setElem(const DictG &elem) {
 
 void State::clearElem() {
 
-  BOOST_LOG_TRIVIAL(trace) << "clearElem";
+//  BOOST_LOG_TRIVIAL(trace) << "clearElem";
   _elem = nullopt;
   
 }
@@ -68,14 +68,14 @@ const DictG State::getElem() const {
 void State::setColl(const DictV &coll) {
 
 //  BOOST_LOG_TRIVIAL(trace) << "setColl " << Dict::toString(coll);
-  BOOST_LOG_TRIVIAL(trace) << "setColl";
+//  BOOST_LOG_TRIVIAL(trace) << "setColl";
   _coll = coll;
   
 }
 
 void State::clearColl() {
 
-  BOOST_LOG_TRIVIAL(trace) << "clearColl";
+//  BOOST_LOG_TRIVIAL(trace) << "clearColl";
   _coll = nullopt;
   
 }
