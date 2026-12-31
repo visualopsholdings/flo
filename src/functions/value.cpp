@@ -23,7 +23,7 @@ using namespace vops::flo;
 template<>
 optional<DictG> Func<Value>::exec(Transform &transform, State *state, const DictG &closure) {
   
-  L_TRACE("value " << state->hasElem());
+//  L_TRACE("value " << state->hasElem());
 
   if (state->hasElem()) {
     auto s = Dict::getStringG(state->getElem(), "var");

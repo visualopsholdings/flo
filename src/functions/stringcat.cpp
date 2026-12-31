@@ -22,7 +22,7 @@ using namespace vops;
 template<>
 optional<DictG> Func<StringCat>::exec(Transform &transform, State *state, const DictG &closure) {
 
- BOOST_LOG_TRIVIAL(trace) << "stringcat " << Dict::toString(closure);
+// BOOST_LOG_TRIVIAL(trace) << "stringcat " << Dict::toString(closure);
 
   auto a = Dict::getVector(closure);
   if (!a) {

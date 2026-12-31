@@ -30,7 +30,7 @@ optional<DictG> Func<GetMember>::exec(Transform &transform, State *state, const 
     return nullopt;
   }
   if (!state->hasElem()) {
-    BOOST_LOG_TRIVIAL(error) << "state has no elem";
+    BOOST_LOG_TRIVIAL(error) << "state has no elem for getmember";
     return nullopt;
   }
   

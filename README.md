@@ -419,3 +419,7 @@ wrap it.
 - action-engine (proprietary) specific functions
 -- "nextState", "elements", "complete", "future", "last", "past", "present", "value", "statename"
 
+### 31-Dec-2026
+
+- "empty"
+

@@ -13,8 +13,7 @@
 #include "transform.hpp"
 #include "state.hpp"
 #include "dict.hpp"
-
-#include <boost/log/trivial.hpp>
+#include "log.hpp"
 
 using namespace vops::flo;
 using namespace vops;
@@ -22,22 +21,22 @@ using namespace vops;
 template<>
 optional<DictG> Func<GetVar>::exec(Transform &transform, State *state, const DictG &closure) {
 
-//  BOOST_LOG_TRIVIAL(trace) << "getvar " << Dict::toString(closure);
+//  L_TRACE("getvar " << Dict::toString(closure));
 
   auto name = Dict::getString(closure);
   if (!name) {
-    BOOST_LOG_TRIVIAL(error) << "closure not string";
+    L_ERROR("closure not string");
     return nullopt;
   }
 	if (!state->hasElem()) {
-    BOOST_LOG_TRIVIAL(error) << "state has no elem";
+    L_TRACE("state has no elem for getvar");
     return nullopt;
 	}
 	
 	auto elem = state->getElem();
 	auto elemobj = Dict::getObject(elem);
 	if (!elemobj) {
-    BOOST_LOG_TRIVIAL(error) << "element is not object";
+    L_ERROR("element is not object");
     return nullopt;
 	}
 	return (*elemobj)[*name];

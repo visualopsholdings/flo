@@ -44,7 +44,7 @@ bool compareNilTo(const DictG &value) {
 template<>
 optional<DictG> Func<Equal>::exec(Transform &transform, State *state, const DictG &closure) {
 
-  L_TRACE("equal " << Dict::toString(closure));
+//  L_TRACE("equal " << Dict::toString(closure));
 
   auto a = Dict::getVector(closure);
   if (!a) {

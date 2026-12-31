@@ -76,6 +76,9 @@ class Single: public Func<Single> {
 class StateName: public Func<StateName> {
 };
 
+class Empty: public Func<Empty> {
+};
+
 } // flo
 } // vops
 

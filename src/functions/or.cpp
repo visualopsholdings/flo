@@ -23,7 +23,7 @@ using namespace vops::flo;
 template<>
 optional<DictG> Func<Or>::exec(Transform &transform, State *state, const DictG &closure) {
   
-  BOOST_LOG_TRIVIAL(trace) << "or " << Dict::toString(closure);
+//  BOOST_LOG_TRIVIAL(trace) << "or " << Dict::toString(closure);
 
   auto v = Dict::getVector(closure);
   if (!v) {

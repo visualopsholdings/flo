@@ -21,7 +21,7 @@ using namespace vops;
 template<>
 optional<DictG> Func<Complete>::exec(Transform &transform, State *state, const DictG &closure) {
 
-  BOOST_LOG_TRIVIAL(trace) << "complete";
+//  BOOST_LOG_TRIVIAL(trace) << "complete";
 
   return dictO({{ "state", -1 }});
   

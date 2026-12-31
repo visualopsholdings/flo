@@ -23,7 +23,7 @@ using namespace vops;
 template<>
 optional<DictG> Func<Last>::exec(Transform &transform, State *state, const DictG &closure) {
 
-  BOOST_LOG_TRIVIAL(trace) << "last " << state->curState();
+//  BOOST_LOG_TRIVIAL(trace) << "last " << state->curState();
 
   auto doc = state->getDoc();
   if (!doc) {

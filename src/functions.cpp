@@ -97,6 +97,7 @@ void Functions::loadFunctions() {
   _functions["single"] = bind(&Single::create);
   _functions["data"] = bind(&Data::create);
   _functions["statename"] = bind(&StateName::create);
+  _functions["empty"] = bind(&Empty::create);
 
 }
 

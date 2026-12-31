@@ -21,7 +21,7 @@ using namespace vops;
 template<>
 optional<DictG> Func<Nil>::exec(Transform &transform, State *state, const DictG &closure) {
 
-  BOOST_LOG_TRIVIAL(trace) << "nil";
+//  BOOST_LOG_TRIVIAL(trace) << "nil";
 
   return nullopt;
   

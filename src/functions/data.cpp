@@ -22,7 +22,7 @@ using namespace vops;
 template<>
 optional<DictG> Func<Data>::exec(Transform &transform, State *state, const DictG &closure) {
 
-  L_TRACE("data");
+//  L_TRACE("data");
 
   auto s = Dict::getString(closure);
   if (!s) {

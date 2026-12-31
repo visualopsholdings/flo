@@ -22,7 +22,7 @@ using namespace vops;
 template<>
 optional<DictG> Func<Future>::exec(Transform &transform, State *state, const DictG &closure) {
 
-  BOOST_LOG_TRIVIAL(trace) << "future " << state->curState() << " " << state->testState();
+//  BOOST_LOG_TRIVIAL(trace) << "future " << state->curState() << " " << state->testState();
 
   return state->curState() > state->testState();
   

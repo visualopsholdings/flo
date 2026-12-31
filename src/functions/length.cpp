@@ -24,7 +24,7 @@ optional<DictG> Func<Length>::exec(Transform &transform, State *state, const Dic
   
   using vops::Dict;
 
-  BOOST_LOG_TRIVIAL(trace) << "Length exec " << Dict::toString(closure);
+//  BOOST_LOG_TRIVIAL(trace) << "Length exec " << Dict::toString(closure);
   
   if (state->hasColl()) {
     return (long long)state->getColl().size();

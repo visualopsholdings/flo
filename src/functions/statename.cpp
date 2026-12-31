@@ -23,7 +23,7 @@ using namespace vops;
 template<>
 optional<DictG> Func<StateName>::exec(Transform &transform, State *state, const DictG &closure) {
 
-  L_TRACE("statename");
+//  L_TRACE("statename");
 
   auto doc = state->getDoc();
   if (!doc) {

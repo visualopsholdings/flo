@@ -12,6 +12,7 @@
 #include "control.hpp"
 #include "transform.hpp"
 #include "dict.hpp"
+#include "log.hpp"
 
 #include <boost/log/trivial.hpp>
 
@@ -21,16 +22,17 @@ using namespace vops;
 template<>
 optional<DictG> Func<Not>::exec(Transform &transform, State *state, const DictG &closure) {
 
-  BOOST_LOG_TRIVIAL(trace) << "not";
+  L_TRACE("not");
 
   auto obj = Dict::getObject(closure);
   if (!obj) {
-    BOOST_LOG_TRIVIAL(trace) << "closure not object";
+    L_ERROR("closure not object");
     return nullopt;
   }
   auto result = transform.exec(*obj, state);
   if (!result) {
-    return nullopt;
+    // not null is true.
+    return true;
   }
   auto b = Dict::getBool(*result);
   return !b || !*b;
