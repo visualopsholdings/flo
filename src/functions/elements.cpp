@@ -47,7 +47,7 @@ optional<DictG> Func<Elements>::exec(Transform &_, State *state, const DictG &__
     L_DEBUG(Dict::toString(*states, true));
     return nullopt;
   }
-  L_TRACE("elements: " << Dict::toString(*elements));
+//  L_TRACE("elements: " << Dict::toString(*elements));
   return *elements;
   
 }
