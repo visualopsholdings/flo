@@ -25,6 +25,9 @@ class ConvertDate: public Func<ConvertDate> {
 class ParseDate: public Func<ParseDate> {
 };
 
+class FormatDate: public Func<FormatDate> {
+};
+
 } // flo
 } // vops
 

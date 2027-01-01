@@ -131,6 +131,7 @@ add_library(FloLib STATIC
     src/functions/empty.cpp
     src/functions/now.cpp
     src/functions/firstState.cpp
+    src/functions/formatDate.cpp
   )
   target_link_libraries(FloLib DatesLib DictLib ${REFLECT_LIB} ${BOOSTLIBS})
 

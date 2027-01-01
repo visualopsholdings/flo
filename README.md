@@ -424,3 +424,7 @@ wrap it.
 - "empty", "now", "firstState"
 - get getmember and setmember to use possible context and setmember handles deletes.
 
+### 1-Jan-2027
+
+- "formatDate"
+
